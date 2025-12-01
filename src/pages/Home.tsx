@@ -16,7 +16,7 @@ const Home = () => {
         {featuredArticles.length > 0 && (
           <section className="mb-16">
             <h2 className="text-2xl font-display font-bold text-neutral-900 dark:text-white mb-8">
-              Latest updates
+              Welcome back, Tam
             </h2>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
               {featuredArticles.map((article) => (
