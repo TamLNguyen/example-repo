@@ -11,18 +11,12 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined)
 
 export const ThemeProvider = ({ children }: { children: ReactNode }) => {
   const [theme, setTheme] = useState<Theme>(() => {
-    // Check localStorage first, then default to dark mode
+    // Check localStorage first, then system preference
     const savedTheme = localStorage.getItem('theme') as Theme
-    const initialTheme = savedTheme || 'dark' // Default to dark mode
-    
-    // Apply theme immediately to prevent flash
-    if (typeof window !== 'undefined') {
-      const root = window.document.documentElement
-      root.classList.remove('light', 'dark')
-      root.classList.add(initialTheme)
+    if (savedTheme) {
+      return savedTheme
     }
-    
-    return initialTheme
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
   })
 
   useEffect(() => {
